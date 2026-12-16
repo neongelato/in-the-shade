@@ -21,6 +21,15 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="In the Shade">
+<meta name="description" content="Drag the sun. Keep the gelato in the shade across 100 Greek islands. Free to play on iPhone and Android.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="In the Shade · a gelato journey across the Greek islands">
+<meta property="og:description" content="Drag the sun. Keep the gelato in the shade across 100 Greek islands. Play free on iPhone and Android.">
+<meta property="og:url" content="https://vassilisnikolaou-png.github.io/in-the-shade/">
+<meta property="og:image" content="https://vassilisnikolaou-png.github.io/in-the-shade/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 /* VOICE: sunny, playful, Mediterranean calm
    IDEA: a summer island town as a living 3D diorama; you hold the sun
@@ -1499,7 +1508,7 @@ function load(i, toMode) {
 }
 
 // ---------- input ----------
-let drag = null; const keys = {};
+let drag = null, autoSeq = null; const keys = {};
 gl.addEventListener('pointerdown', e => { drag = e.clientX; try { gl.setPointerCapture(e.pointerId); } catch (er) {} });
 gl.addEventListener('pointermove', e => { if (drag === null || mode === 'menu' || mode === 'end') return; t = Math.max(0, Math.min(1, t - (e.clientX - drag) / (W * .85))); drag = e.clientX; });
 const up = () => drag = null; gl.addEventListener('pointerup', up); gl.addEventListener('pointercancel', up);
@@ -1851,6 +1860,7 @@ $('shopDone').onclick = () => { shopOpen = false; $('shop').classList.remove('on
 // ---------- update ----------
 function update(dt) {
   clock += dt; bannerT += dt;
+  if (autoSeq && mode === 'run') { const k = Math.min(autoSeq.length - 1, Math.floor(dist / (lv.speed * cartStats().speed) / HINT_DT) + 2); t += Math.max(-dt * .7, Math.min(dt * .7, autoSeq[k] - t)); }
   if (mode === 'menu') t = .5 + Math.sin(clock * .25) * .38;
   if (mode === 'intro') { introT += dt; t = Math.min(.5, .12 + introT * .09); }
   if (mode === 'demo') {
@@ -2014,7 +2024,7 @@ function render() {
   }
   octx.setTransform(DPR, 0, 0, DPR, 0, 0); octx.clearRect(0, 0, W, H);
   const hideUI = mode === 'intro' || (mode === 'end' && lastWin && !isBonus && clock - endT > 1.1 && !$('end').classList.contains('on'));
-  if (!hideUI) drawOverlays(); if (!hideUI) drawHUD(s); if (mode === 'demo') drawFinger();
+  if (!hideUI) drawOverlays(); if (!hideUI) drawHUD(s); if (mode === 'demo' || (autoSeq && mode === 'run')) drawFinger();
   if (shopOpen && sr) { const b = $('sr'); sr.draw(b.clientWidth, b.clientHeight, clock); }
 }
 
@@ -2025,7 +2035,7 @@ document.querySelectorAll('.logo').forEach((el, k) => el.innerHTML = logoSVG('lg
 load(0, 'intro'); introT = 0;
 if (!has3D) { $('menu').querySelector('.sub').textContent = 'This game needs WebGL, which is not available in this browser.'; }
 requestAnimationFrame(frame);
-window.__game = { finish, setT: v => t = v, load, start, setDist: d => dist = d, get state() { return { mode, melt, dist, shaded }; } };
+window.__game = { auto: on => { autoSeq = on ? planSun() : null; if (autoSeq) t = autoSeq[0]; }, finish, setT: v => t = v, load, start, setDist: d => dist = d, get state() { return { mode, melt, dist, shaded }; } };
 }
 
 </script>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Share · In the Shade</title>
+<meta name="theme-color" content="#f6b25a">
+<meta property="og:title" content="In the Shade · a gelato journey across the Greek islands">
+<meta property="og:description" content="Drag the sun. Keep the gelato in the shade across 100 Greek islands. Play free on iPhone and Android.">
+<meta property="og:image" content="https://vassilisnikolaou-png.github.io/in-the-shade/og-image.jpg">
+<link rel="icon" href="icons/icon-192.png">
+<style>
+@font-face{font-family:'DM Serif Display';src:url(fonts/dm-serif-display-400.woff2)}
+@font-face{font-family:Manrope;font-weight:600;src:url(fonts/manrope-600.woff2)}
+@font-face{font-family:Manrope;font-weight:800;src:url(fonts/manrope-800.woff2)}
+*{box-sizing:border-box}
+body{margin:0;font-family:Manrope,system-ui,sans-serif;color:#2b2a3a;background:linear-gradient(#fdf4e2,#f6dcae) fixed;min-height:100vh}
+main{max-width:560px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 18px 40px}
+header{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+header img{width:64px;height:64px;border-radius:16px;box-shadow:0 6px 16px rgba(120,70,20,.25)}
+h1{font:400 34px/1 'DM Serif Display',Georgia,serif;margin:0}
+h2{font:400 26px/1.1 'DM Serif Display',Georgia,serif;margin:28px 0 10px}
+p.lead{margin:4px 0 0;color:#6b6a7a;font-weight:600}
+.card{background:#fffaf0;border-radius:22px;padding:16px;box-shadow:0 8px 24px rgba(80,50,20,.12)}
+.tabs{display:flex;gap:6px;margin-bottom:10px}
+.tabs button{flex:1;border:0;border-radius:12px;padding:10px;font:800 15px Manrope,-apple-system,'Segoe UI',Roboto,sans-serif;background:#f1e6d2;color:#6b5b48}
+.tabs button.on{background:#2f64a8;color:#fff}
+textarea{width:100%;min-height:150px;border:2px solid #eadcc4;border-radius:14px;padding:12px;font:600 15px/1.45 Manrope,-apple-system,'Segoe UI',Roboto,sans-serif;color:#2b2a3a;background:#fff;resize:vertical}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.grid a,.grid button,.vb a,.vb button{display:flex;align-items:center;justify-content:center;gap:9px;min-height:54px;border:0;border-radius:16px;font:800 16px Manrope,-apple-system,'Segoe UI',Roboto,sans-serif;color:#fff;text-decoration:none;box-shadow:0 4px 0 rgba(0,0,0,.18);cursor:pointer}
+.grid svg,.vb svg{width:22px;height:22px;flex:none}
+.wa{background:#25d366}.vi{background:#7360f2}.ms{background:#0a7cff}.sm{background:#34a853}.tg{background:#29a9eb}.fb{background:#1877f2}.em{background:#6b6a7a}.cp{background:#fff;color:#2f64a8!important;border:2px solid #cfe0f3!important}
+.all{grid-column:1/-1;background:#2f64a8}
+.note{font-size:13px;color:#7a7468;font-weight:600;margin:10px 2px 0}
+.vids{display:grid;gap:16px}
+.vid video{width:100%;aspect-ratio:9/16;max-height:62vh;object-fit:contain;background:#2b2a3a;border-radius:16px;display:block}
+.vid h3{margin:10px 2px 8px;font:800 17px Manrope,-apple-system,'Segoe UI',Roboto,sans-serif}
+.vb{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vb .sh{background:#e0533d}.vb .dl{background:#fff;color:#2b2a3a;border:2px solid #eadcc4}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(120px);background:#2b2a3a;color:#fff;padding:12px 20px;border-radius:999px;font:800 15px Manrope,-apple-system,'Segoe UI',Roboto,sans-serif;transition:transform .3s;z-index:9}
+.toast.on{transform:translateX(-50%) translateY(0)}
+footer{margin-top:28px;text-align:center}footer a{color:#2f64a8;font-weight:800}
+</style></head><body><main>
+<header><img src="icons/icon-192.png" alt=""><div><h1>Share In the Shade</h1><p class="lead">Ένα πάτημα και φεύγει, μαζί με το link.</p></div></header>
+
+<h2>1 · Στείλε μήνυμα</h2>
+<div class="card">
+  <div class="tabs"><button data-lang="el" class="on">Ελληνικά</button><button data-lang="en">English</button></div>
+  <textarea id="msg" aria-label="Message"></textarea>
+  <div class="grid">
+    <a class="wa" id="bWa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.7 15l-1.3 5 5.1-1.3A10 10 0 1 0 12 2zm5.5 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.3c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.1z"/></svg>WhatsApp</a>
+    <a class="vi" id="bVi"><svg viewBox="0 0 24 24" fill="#fff"><path d="M11.4 2C9.6 2 5.6 2.3 3.6 4.2 2.1 5.7 1.6 8 1.5 10.8c-.1 2.8-.1 8.1 5 9.5v2.2s0 .9.6 1.1c.7.2 1.1-.5 1.8-1.2l1.3-1.5c3.5.3 6.2-.4 6.5-.5.7-.2 4.7-.7 5.3-6.1.7-5.5-.3-9-2.1-10.6C18.4 2.3 14.6 2 11.4 2zm4.4 14.2c-.4.3-1 .4-1.5.2C10.6 14.9 7.9 12 6.8 8.4c-.2-.6 0-1.2.4-1.5l.7-.6c.4-.3 1-.3 1.3.1l1.2 1.6c.3.4.2 1-.2 1.3l-.4.3c.7 1.6 1.9 2.8 3.5 3.5l.3-.4c.3-.4.9-.5 1.3-.2l1.6 1.2c.4.3.4.9.1 1.3l-.8.9z"/></svg>Viber</a>
+    <a class="ms" id="bMs"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2C6.4 2 2 6.1 2 11.7c0 2.9 1.2 5.5 3.2 7.2v3.4l3.1-1.7c1.1.3 2.4.5 3.7.5 5.6 0 10-4.1 10-9.7S17.6 2 12 2zm1 13l-2.6-2.7-5 2.7 5.5-5.8 2.6 2.7 4.9-2.7L13 15z"/></svg>Messenger</a>
+    <a class="sm" id="bSm"><svg viewBox="0 0 24 24" fill="#fff"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 1-2z"/></svg>SMS</a>
+    <a class="tg" id="bTg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#fff"><path d="M21.9 4.3l-3.3 15.5c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.4l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.5 3c.9-.3 1.7.2 1.4 1.3z"/></svg>Telegram</a>
+    <a class="fb" id="bFb" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#fff"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.5V11H7v4h2.5v9h4v-9h3l.5-4h-3.5V8.8c0-.5.3-.8.5-.8z"/></svg>Facebook</a>
+    <a class="em" id="bEm"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Email</a>
+    <button class="cp" id="bCp"><svg viewBox="0 0 24 24" fill="none" stroke="#2f64a8" stroke-width="2"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V6a2 2 0 0 1 2-2h10"/></svg>Αντιγραφή</button>
+    <button class="all" id="bAll"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11v9h12v-9"/></svg>Όλες οι εφαρμογές του κινητού…</button>
+  </div>
+  <p class="note">Μπορείς να αλλάξεις το κείμενο πριν πατήσεις. Viber, Messenger και SMS ανοίγουν μόνο στο κινητό.</p>
+</div>
+
+<h2>2 · Βίντεο για Instagram, TikTok, Stories</h2>
+<div class="card">
+  <p class="note" style="margin-top:0">Πάτα <b>Κοινοποίηση</b>: το βίντεο ανοίγει κατευθείαν σε Instagram, TikTok, WhatsApp ή Viber. Η λεζάντα αντιγράφεται μόνη της, για να την επικολλήσεις. Στο Instagram βάλε το link στο <b>bio</b> ή στο αυτοκόλλητο <b>Link</b> των Stories.</p>
+  <div class="vids" id="vids"></div>
+</div>
+
+<footer><a href="./">▶ Play In the Shade</a></footer>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+const URL_ = 'https://vassilisnikolaou-png.github.io/in-the-shade/';
+const MSG = {
+  el: `Έφτιαξα ένα παιχνίδι για κινητό! 🍦☀️\n«In the Shade»: σέρνεις τον ήλιο ώστε οι σκιές να κρατάνε το παγωτό να μη λιώσει, σε 100 ελληνικά νησιά, από τη Σαντορίνη ως την Κρήτη.\n\nΔωρεάν σε iPhone και Android:\n${URL_}\n\nΆνοιξέ το σε Safari ή Chrome και πάτα «Get the app». Πες μου μέχρι ποιο νησί έφτασες! 😄`,
+  en: `I made a mobile game! 🍦☀️\n"In the Shade": drag the sun so the shadows keep the gelato from melting, across 100 Greek islands, from Santorini to Crete.\n\nFree on iPhone and Android:\n${URL_}\n\nOpen it in Safari or Chrome and tap "Get the app". Tell me how far you get! 😄`
+};
+const CAPTION = `Κράτα το παγωτό στη σκιά ☀️🍦 Σέρνεις τον ήλιο, οι σκιές κινούνται, και το καροτσάκι ταξιδεύει σε 100 ελληνικά νησιά. Σε κάθε νησί κερδίζεις μια καρτ-ποστάλ.\nΔωρεάν για iPhone & Android · link στο bio\n\n#intheshade #indiegame #mobilegame #greece #greekislands #gelato #summer #santorini`;
+const VIDEOS = [
+  ['promo/in-the-shade-gameplay.mp4', 'Gameplay · Paros'],
+  ['promo/in-the-shade-postcards.mp4', 'Postcards from 100 islands'],
+  ['promo/in-the-shade-hydra.mp4', 'Gameplay · Hydra']
+];
+const $ = id => document.getElementById(id), enc = encodeURIComponent;
+const toast = t => { const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.tm); toast.tm = setTimeout(() => el.classList.remove('on'), 2200); };
+async function copy(t, ok) { try { await navigator.clipboard.writeText(t); } catch (e) { const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (er) {} ta.remove(); } toast(ok); }
+function sync() {
+  const m = $('msg').value, short = m.replace(URL_, '').trim();
+  $('bWa').href = 'https://wa.me/?text=' + enc(m);
+  $('bVi').href = 'viber://forward?text=' + enc(m);
+  $('bMs').href = 'fb-messenger://share/?link=' + enc(URL_);
+  $('bSm').href = (/iPhone|iPad|iPod/.test(navigator.userAgent) ? 'sms:&body=' : 'sms:?body=') + enc(m);
+  $('bTg').href = 'https://t.me/share/url?url=' + enc(URL_) + '&text=' + enc(short);
+  $('bFb').href = 'https://www.facebook.com/sharer/sharer.php?u=' + enc(URL_);
+  $('bEm').href = 'mailto:?subject=' + enc('In the Shade 🍦☀️') + '&body=' + enc(m);
+}
+let lang = 'el';
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { lang = b.dataset.lang; document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b)); $('msg').value = MSG[lang]; sync(); });
+$('msg').value = MSG.el; $('msg').oninput = sync; sync();
+$('bCp').onclick = () => copy($('msg').value, 'Αντιγράφηκε! Επικόλλησέ το όπου θέλεις.');
+$('bAll').onclick = async () => { const m = $('msg').value; if (navigator.share) { try { await navigator.share({ title: 'In the Shade', text: m.replace(URL_, '').trim(), url: URL_ }); } catch (e) {} } else copy(m, 'Αντιγράφηκε! Επικόλλησέ το όπου θέλεις.'); };
+$('vids').innerHTML = VIDEOS.map(([src, name], i) => `<div class="vid"><video src="${src}" controls playsinline preload="metadata" poster="${src.replace('.mp4', '.jpg')}"></video><h3>${name}</h3>
+  <div class="vb"><button class="sh" data-i="${i}"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11v9h12v-9"/></svg>Κοινοποίηση</button>
+  <a class="dl" href="${src}" download><svg viewBox="0 0 24 24" fill="none" stroke="#2b2a3a" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v12M8 11l4 4 4-4"/><path d="M5 20h14"/></svg>Λήψη</a></div></div>`).join('');
+const FILES = {};
+const getFile = src => FILES[src] || (FILES[src] = fetch(src).then(r => r.blob()).then(b => new File([b], src.split('/').pop(), { type: 'video/mp4' })).catch(() => { delete FILES[src]; return null; }));
+setTimeout(() => VIDEOS.forEach(([src]) => getFile(src)), 1200);
+document.querySelectorAll('.vb .sh').forEach(b => b.onclick = async () => {
+  const [src] = VIDEOS[+b.dataset.i], text = CAPTION + '\n' + URL_;
+  copy(text, 'Η λεζάντα αντιγράφηκε');
+  const file = await getFile(src);
+  try { if (file && navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+  const a = document.createElement('a'); a.href = src; a.download = ''; document.body.appendChild(a); a.click(); a.remove(); toast('Κατέβηκε. Ανέβασέ το από τη συλλογή σου.');
+});
+</script>
+</body></html>
