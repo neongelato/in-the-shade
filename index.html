@@ -139,6 +139,7 @@ h2{font:400 46px/1.05 'DM Serif Display',Georgia,serif;margin:0 0 6px}
   <h1 class="sr">In the Shade</h1><div class="logo introlog"></div>
   <p class="tag">Hold the sun in your fingertip.</p>
   <div class="tap">TAP TO START</div>
+  <button class="getapp" id="introApp" style="margin-top:14px;opacity:0;animation:fade 1s 3s forwards">Get the app on your phone</button>
   <div class="by">A game by Vasilis Nikolaou</div>
 </div>
 
@@ -147,12 +148,19 @@ h2{font:400 46px/1.05 'DM Serif Display',Georgia,serif;margin:0 0 6px}
   <p class="sub">Hold the sun in your fingertip. Get the gelato across the islands before it melts.</p>
   <button class="go play" id="playBtn">Play</button>
   <div class="mm"><button id="levelsBtn">Journey map</button><button id="shopBtn">Gelateria</button><button id="albumBtn">Album</button><button id="boxBtn">Cool Box</button><button id="howBtn">How to play</button><button id="aboutBtn">About</button></div>
-  <div class="row"><a class="gelato" data-don href="https://revolut.me/vasilisn74" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 11h10l-5 12z" fill="#d9a15a"/><circle cx="8.5" cy="9" r="4" fill="#f08aa0"/><circle cx="15.5" cy="9" r="4" fill="#a9c46c"/><circle cx="12" cy="5.2" r="4.2" fill="#f6e7b8"/></svg><span>Buy me a gelato</span></a></div>
+  <div class="row"><a class="gelato" data-don href="https://revolut.me/vasilisn74" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 11h10l-5 12z" fill="#d9a15a"/><circle cx="8.5" cy="9" r="4" fill="#f08aa0"/><circle cx="15.5" cy="9" r="4" fill="#a9c46c"/><circle cx="12" cy="5.2" r="4.2" fill="#f6e7b8"/></svg><span>Buy me a gelato</span></a><button class="getapp" id="getAppBtn"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v7m-3-3 3 3 3-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="18.5" r="1" fill="currentColor"/></svg><span>Get the app</span></button></div>
   <div class="row" style="margin-top:10px"><button class="ghost small" id="musicBtn">Music: on</button><button class="ghost small" id="soundBtn">Effects: on</button></div>
-  <div class="note"><span id="total"></span> · v1.7</div>
+  <div class="note"><span id="total"></span> · v1.7.1</div>
 </div></div>
 
 <style>
+.getapp{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#2f64a8;border:2px solid #cfe0f3;border-radius:999px;padding:9px 18px;font:800 15px Manrope,sans-serif;box-shadow:0 3px 0 #dbe6f2}
+.steps{text-align:left;margin:4px auto 10px;padding-left:26px;max-width:340px;font:600 16px/1.45 Manrope,sans-serif;color:#2b2a3a}.steps li{margin:8px 0}.steps small{color:#7a7468;font-weight:600}
+.warn{background:#fff1d6;border:2px solid #f2c46d;border-radius:14px;padding:10px 12px;font:600 15px/1.4 Manrope,sans-serif;text-align:left;margin:0 auto 6px;max-width:360px}
+.ok{background:#e4f5ea;border:2px solid #9fd5b0;border-radius:14px;padding:14px;font:800 16px Manrope,sans-serif;color:#2f7a4c}
+.qrwrap img{border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,.12);display:block;margin:4px auto 8px}
+.arrowDown{font-size:40px;color:#2f64a8;animation:bob 1s ease-in-out infinite}@keyframes bob{50%{transform:translateY(8px)}}
+.go.big{min-width:220px;min-height:58px;font-size:22px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .logo svg{display:block;width:min(88vw,440px);height:auto;margin:0 auto;overflow:visible}
 .menulog svg{width:min(84vw,400px)}
@@ -316,6 +324,23 @@ h2{font:400 46px/1.05 'DM Serif Display',Georgia,serif;margin:0 0 6px}
   <p class="sub" style="font-size:14px;margin:14px auto 0">Earn more in the <b>Bonus events</b>: the golden snowflakes on the Journey map. Every checkpoint gives you an umbrella too.</p>
   <div class="row"><button class="go" id="boxDone">Back</button></div>
 </div></div>
+
+
+<div id="install" class="ov"><div class="card panel">
+  <h2 style="font-size:36px">Get the app</h2>
+  <p class="sub" id="instSub" style="margin:0 auto 12px">Put In the Shade on your home screen. It opens full screen and plays offline. Free, no store needed.</p>
+  <div id="instBody"></div>
+  <div class="row" id="instShareRow"><button class="ghost" id="instShare">Send to a friend</button><button class="ghost" id="instCopy">Copy link</button></div>
+  <p class="sub" id="instMsg" style="font-size:14px;margin:8px auto 0;min-height:18px"></p>
+  <div class="row"><button class="go" id="instDone">Back</button></div>
+</div></div>
+<template id="tplIOSSafari"><ol class="steps"><li>Tap the <b>Share</b> button <svg viewBox="0 0 24 24" width="22" height="22" aria-label="Share icon" style="vertical-align:-5px"><path d="M12 3v12M8 7l4-4 4 4" fill="none" stroke="#2f64a8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 11v9h12v-9" fill="none" stroke="#2f64a8" stroke-width="2" stroke-linejoin="round"/></svg> at the bottom of Safari <small>(on iPad: top right)</small>.</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>. The sun icon appears on your home screen.</li></ol><div class="arrowDown" aria-hidden="true">&#8595;</div></template>
+<template id="tplIOSOther"><ol class="steps"><li>Tap the <b>Share</b> button <svg viewBox="0 0 24 24" width="22" height="22" aria-label="Share icon" style="vertical-align:-5px"><path d="M12 3v12M8 7l4-4 4 4" fill="none" stroke="#2f64a8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 11v9h12v-9" fill="none" stroke="#2f64a8" stroke-width="2" stroke-linejoin="round"/></svg> in the address bar <small>(top right)</small>.</li><li>Tap <b>Add to Home Screen</b>, then <b>Add</b>.</li></ol><p class="sub" style="font-size:14px">Can’t see it? Tap <b>Copy link</b> below, open <b>Safari</b> and paste it there.</p></template>
+<template id="tplInApp"><div class="warn"><b>You’re inside another app’s browser</b> (Messenger, Instagram, Viber…). Apps can’t be installed from here.</div><ol class="steps"><li>Tap the <b>&#8942;</b> or <b>&#8230;</b> menu of this screen and choose <b>Open in browser</b> <small>(Open in Safari / Chrome)</small>.</li><li>Or tap <b>Copy link</b> below and paste it in <b>Safari</b> (iPhone) or <b>Chrome</b> (Android).</li><li>Then come back to <b>Get the app</b>.</li></ol></template>
+<template id="tplAndroidPrompt"><button class="go big" id="instNow">Install now</button><p class="sub" style="font-size:14px;margin-top:10px">One tap. It shows up on your home screen like any other app.</p></template>
+<template id="tplAndroid"><ol class="steps"><li>Tap the <b>&#8942;</b> menu at the top right of <b>Chrome</b>.</li><li>Tap <b>Install app</b> or <b>Add to Home screen</b>.</li><li>Tap <b>Install</b>.</li></ol><p class="sub" style="font-size:14px">Samsung Internet: tap <b>&#8801;</b> → <b>Add page to</b> → <b>Home screen</b>.</p></template>
+<template id="tplDesktop"><div class="qrwrap"><img src="data:image/png;base64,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" alt="QR code to open the game on your phone" width="190" height="190"></div><p class="sub" style="font-size:15px">Scan with your phone camera, then tap <b>Get the app</b> there.</p><p class="sub" style="font-size:14px">On this computer, Chrome or Edge: click the install icon in the address bar.</p></template>
+<template id="tplDone"><div class="ok">&#10003; You’re playing the installed app. Enjoy!</div></template>
 
 <div id="thanks" class="ov"><div class="card panel">
   <svg class="bigcone" viewBox="0 0 120 150" aria-hidden="true"><path d="M30 62h60l-30 84z" fill="#d9a15a"/><g stroke="#b97f39" stroke-width="2" opacity=".6"><path d="M38 74l30 42M50 64l26 36M62 64l20 28M82 74l-30 42M70 64l-26 36M58 64l-20 28"/></g><circle class="s1" cx="40" cy="52" r="22" fill="#f08aa0"/><circle class="s2" cx="80" cy="52" r="22" fill="#a9c46c"/><circle class="s3" cx="60" cy="30" r="24" fill="#f6e7b8"/><circle cx="52" cy="22" r="6" fill="#fff" opacity=".7"/></svg>
@@ -1565,6 +1590,38 @@ async function shareCard(src, L) {
 }
 $('viewShare').onclick = () => shareCard($('viewImg').src, +$('viewImg').dataset.l);
 $('shareBtn').onclick = () => { if (lastCard) shareCard(lastCard, li); };
+
+// ---------- get the app ----------
+const APP_URL = 'https://vassilisnikolaou-png.github.io/in-the-shade/';
+let instEvt = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); instEvt = e; if ($('install').classList.contains('on')) openInstall(true); });
+const isStandalone = () => (matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+function devKind() {
+  const ua = navigator.userAgent || '';
+  const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  if (isStandalone()) return 'done';
+  if (/FBAN|FBAV|FB_IAB|Instagram|Messenger|Viber|Line\/|Snapchat|TikTok|musical_ly|LinkedInApp|Twitter/i.test(ua) || (/Android/.test(ua) && /; wv\)/.test(ua))) return 'inapp';
+  if (ios) return /CriOS|FxiOS|EdgiOS|OPiOS/.test(ua) ? 'iosOther' : 'iosSafari';
+  if (/Android/.test(ua)) return instEvt ? 'androidPrompt' : 'android';
+  return instEvt ? 'androidPrompt' : 'desktop';
+}
+function openInstall(keep) {
+  if (!keep) { panel('menu', false); panel('about', false); panel('install', true); }
+  const k = devKind(), tpl = { done: 'tplDone', inapp: 'tplInApp', iosSafari: 'tplIOSSafari', iosOther: 'tplIOSOther', androidPrompt: 'tplAndroidPrompt', android: 'tplAndroid', desktop: 'tplDesktop' }[k];
+  $('instBody').innerHTML = $(tpl).innerHTML; $('instMsg').textContent = '';
+  $('instSub').hidden = k === 'done';
+  const now = $('instNow'); if (now) now.onclick = async () => { try { instEvt.prompt(); const r = await instEvt.userChoice; instEvt = null;
+    $('instMsg').textContent = r && r.outcome === 'accepted' ? 'Installing… look for the sun icon on your home screen.' : 'No problem, you can install it any time.'; } catch (e) { openInstall(true); } };
+}
+async function copyLink() { try { await navigator.clipboard.writeText(APP_URL); $('instMsg').textContent = 'Link copied. Paste it in Safari or Chrome.'; }
+  catch (e) { $('instMsg').textContent = APP_URL; } }
+$('getAppBtn').onclick = () => openInstall();
+$('instDone').onclick = () => { panel('install', false); panel('menu', true); };
+$('instCopy').onclick = copyLink;
+$('instShare').onclick = async () => { try { if (navigator.share) { await navigator.share({ title: 'In the Shade', text: 'Keep the gelato in the shade across 100 Greek islands. Play free:', url: APP_URL }); return; } } catch (e) { return; } copyLink(); };
+addEventListener('appinstalled', () => { instEvt = null; if ($('install').classList.contains('on')) $('instMsg').textContent = 'Installed! Find the sun icon on your home screen.'; });
+if (isStandalone()) { $('getAppBtn').hidden = true; $('introApp').hidden = true; }
+$('introApp').onclick = e => { e.stopPropagation(); if (mode !== 'intro') return; $('intro').classList.add('gone'); showMenu(); openInstall(); };
 // ---------- buy me a gelato ----------
 document.querySelectorAll('[data-don]').forEach(a => a.addEventListener('click', () => {
   setTimeout(() => { ['menu', 'about', 'end'].forEach(p => panel(p, false)); panel('thanks', true); sfx('win'); }, 700);
